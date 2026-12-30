@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="TRASHSTATS — tes statistiques musicales, tes scrobbles et tes découvertes.">
+  <title>TRASHSTATS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home" aria-label="TRASHSTATS accueil">
+        <span class="brand-mark">T<span>/</span></span>
+        <span>TRASH<span class="brand-accent">STATS</span></span>
+      </a>
+      <div class="mode-pill"><i></i><span id="modeLabel">MODE LOCAL</span></div>
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="nav active" data-page="home"><span>⌂</span> Accueil</button>
+        <button class="nav" data-page="library"><span>◫</span> Bibliothèque</button>
+        <button class="nav" data-page="charts"><span>↗</span> Classements</button>
+        <button class="nav" data-page="history"><span>◷</span> Historique</button>
+        <button class="nav" data-page="friends"><span>♧</span> Amis</button>
+        <button class="nav" data-page="profile"><span>◎</span> Profil</button>
+        <button class="nav" data-page="account"><span>↗</span> Compte</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">YOUR MUSIC.<br><b>YOUR NUMBERS.</b></div>
+        <small>TRASHSTATS · BETA</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">MUSIC TRACKER / PERSONAL ARCHIVE</span><h1 class="top-title">TRASHSTATS<span>.</span></h1></div>
+        <button class="account-shortcut" data-page="account" id="accountShortcut">Connexion</button>
+      </header>
+
+      <section class="page active" id="home">
+        <div class="welcome-block">
+          <div><p class="eyebrow">TON UNIVERS MUSICAL</p><h2>Tout ce que tu écoutes.<br><span>En statistiques.</span></h2>
+          <p class="muted">Tes écoutes, tes artistes et tes albums réunis au même endroit.</p></div>
+          <div class="hero-stamp">TS<br><small>001</small></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>SCROBBLES</span><b id="statScrobbles">0</b><small>écoutes enregistrées</small></article>
+          <article class="stat-card"><span>ARTISTES</span><b id="statArtists">0</b><small>artistes écoutés</small></article>
+          <article class="stat-card"><span>ALBUMS</span><b id="statAlbums">0</b><small>albums identifiés</small></article>
+          <article class="stat-card"><span>TEMPS ESTIMÉ</span><b id="statTime">0.0h</b><small>environ 3 min par écoute</small></article>
+        </div>
+        <div class="home-columns">
+          <article class="panel"><div class="panelhead"><div><p class="eyebrow">RECENT PLAYS</p><h2>Dernières écoutes</h2></div><button class="textbtn" data-page="history">Tout voir →</button></div><div id="recent" class="rows">Aucun scrobble pour le moment.</div></article>
+          <article class="panel"><div class="panelhead"><div><p class="eyebrow">YOUR TOP</p><h2>Top artistes</h2></div><button class="textbtn" data-page="charts">Classements →</button></div><div id="topArtists" class="rows">Tes écoutes apparaîtront ici.</div></article>
+        </div>
+        <article class="panel"><div class="panelhead"><div><p class="eyebrow">RECENT ALBUMS</p><h2>Albums écoutés récemment</h2></div><span class="muted">Ouvre un album pour voir ses stats</span></div><div id="recentAlbums" class="recent-albums"><p class="muted">Tes albums écoutés apparaîtront ici.</p></div></article>
+        <article class="panel quick-panel"><div><p class="eyebrow">START LISTENING</p><h2>Ajoute tes premières écoutes</h2><p class="muted">Cherche un artiste, un album ou un morceau dans la bibliothèque.</p></div><button class="primary" data-page="library">Ouvrir la bibliothèque <span>→</span></button></article>
+        <article class="panel capture-panel"><div><p class="eyebrow">BATCH SCROBBLING</p><h2>Scrobble par captures Deezer</h2><p class="muted">Sélectionne plusieurs captures de ta journée. TRASHSTATS reconnaît les morceaux, puis tu vérifies tout avant validation.</p></div><button class="primary" id="openCaptureImport">＋ Importer mes captures</button></article>
+      </section>
+
+      <section class="page" id="library">
+        <div class="section-heading"><div><p class="eyebrow">EXPLORE / DISCOVER</p><h2>Bibliothèque</h2><p class="muted">Recherche des artistes, albums et morceaux.</p></div></div>
+        <div class="search-wrap"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Rechercher un artiste, un album, un morceau…" autocomplete="off"></div>
+        <div class="tabs">
+          <button class="tab active" data-kind="all">Tout</button><button class="tab" data-kind="artist">Artistes</button><button class="tab" data-kind="album">Albums</button><button class="tab" data-kind="track">Morceaux</button>
+        </div>
+        <div id="catalogResults" class="resultgrid"><p class="muted">Recherche dans le catalogue musical.</p></div>
+      </section>
+
+      <section class="page" id="artist"><div id="artistContent"></div></section>
+      <section class="page" id="album"><div id="albumContent"></div></section>
+
+      <section class="page" id="charts">
+        <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL RANKING</p><h2>Classements</h2><p class="muted">Tes Top 100 calculés uniquement à partir de tes scrobbles.</p></div></div>
+        <div class="tabs"><button class="tab active" data-chart="artists">Artistes</button><button class="tab" data-chart="albums">Albums</button><button class="tab" data-chart="tracks">Morceaux</button></div>
+        <article class="panel"><div class="panelhead"><h2 id="chartTitle">Top 100 artistes</h2><span id="chartInfo" class="muted">0 résultat</span></div><div id="chartRows" class="rows">Ajoute des scrobbles pour construire tes classements.</div></article>
+      </section>
+
+      <section class="page" id="history">
+        <div class="section-heading"><div><p class="eyebrow">YOUR LISTENING LOG</p><h2>Historique</h2><p class="muted">Retrouve, modifie ou supprime tes écoutes.</p></div><span id="historyCount" class="count-pill">0 écoute</span></div>
+        <article class="panel"><div id="historyRows" class="rows">Ton historique est vide.</div></article>
+      </section>
+
+      <section class="page" id="friends">
+        <div class="section-heading"><div><p class="eyebrow">MUSIC IS BETTER SHARED</p><h2>Amis</h2><p class="muted">Recherche un pseudo TRASHSTATS et envoie une demande.</p></div></div>
+        <article class="panel"><h2>Ajouter un ami</h2><div class="inline-form"><input id="friendSearch" placeholder="Pseudo TRASHSTATS"><button class="primary" id="findFriend">Rechercher</button></div><div id="friendSearchResults" class="rows muted">Connecte-toi pour rechercher des utilisateurs.</div></article>
+        <div class="home-columns"><article class="panel"><h2>Demandes reçues</h2><div id="incoming" class="rows">Aucune demande.</div></article><article class="panel"><h2>Mes amis</h2><div id="friendList" class="rows">Aucun ami pour le moment.</div></article></div>
+        <p class="footnote">Les fonctions sociales nécessitent une configuration Firebase et des règles Firestore adaptées.</p>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="section-heading"><div><p class="eyebrow">YOUR IDENTITY</p><h2>Profil</h2><p class="muted">Personnalise ton identité TRASHSTATS.</p></div></div>
+        <article class="panel formpanel">
+          <p id="profileState" class="muted">Connecte-toi pour créer ton profil.</p>
+          <form id="profileForm" hidden>
+            <label>Pseudo TRASHSTATS<input id="username" minlength="3" maxlength="20" placeholder="mon_pseudo"></label>
+            <label>Bio<textarea id="bio" rows="3" placeholder="Quelques mots sur tes goûts musicaux…"></textarea></label>
+            <label class="checkline"><input id="isPublic" type="checkbox"> Rendre mon profil public</label>
+            <button class="primary" type="submit">Enregistrer le profil</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="page" id="account">
+        <div class="section-heading"><div><p class="eyebrow">ACCOUNT / SYNC</p><h2>Compte</h2><p class="muted">Connexion et synchronisation multi-appareils.</p></div></div>
+        <article class="panel formpanel">
+          <div id="accountState"><b>Mode local</b><p class="muted">Les statistiques sont enregistrées sur cet appareil.</p></div>
+          <form id="emailForm" class="stack-form">
+            <label>Adresse e-mail<input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.com"></label>
+            <label>Mot de passe<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="6 caractères minimum"></label>
+            <button class="primary" type="submit">Connexion / Créer un compte</button>
+          </form>
+          <button class="secondary full" id="googleLogin">Continuer avec Google</button>
+          <button class="textbtn" id="logout" hidden>Se déconnecter</button>
+          <p class="footnote">La connexion réelle nécessite ton propre projet Firebase. Sans configuration, TRASHSTATS fonctionne en mode local.</p>
+        </article>
+      </section>
+
+      <footer class="footer">TRASHSTATS <span>·</span> BUILT FOR MUSIC LOVERS</footer>
+    </main>
+  </div>
+
+  <dialog id="captureDialog" class="edit-dialog capture-dialog">
+    <div class="panelhead"><div><p class="eyebrow">BATCH IMPORT</p><h2>Scrobble par captures</h2></div><button type="button" class="iconbtn" id="closeCapture">✕</button></div>
+    <p class="muted">Choisis plusieurs captures Deezer. L'analyse se fait sur cet appareil ; les images ne sont pas envoyées ni conservées par TRASHSTATS.</p>
+    <label class="capture-picker">＋ Choisir les captures<input id="captureFiles" type="file" accept="image/*" multiple></label>
+    <p id="captureStatus" class="footnote" aria-live="polite">Aucune capture sélectionnée.</p>
+    <div id="captureReview" class="capture-review"></div>
+    <div class="capture-actions"><button type="button" class="secondary" id="cancelCapture">Annuler</button><button type="button" class="primary" id="confirmCaptures" disabled>Valider les scrobbles (0)</button></div>
+  </dialog>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="panelhead"><h2>Modifier l'écoute</h2><button type="button" class="iconbtn" id="closeEdit">✕</button></div>
+      <input id="editId" type="hidden">
+      <label>Artiste<input id="editArtist" required></label>
+      <label>Morceau<input id="editTrack" required></label>
+      <label>Album<input id="editAlbum"></label>
+      <div class="inline-form"><label>Date<input id="editDate" type="date" required></label><label>Heure<input id="editTime" type="time" required></label></div>
+      <button class="primary full" type="submit">Enregistrer</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js?v=4"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
